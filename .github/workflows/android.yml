@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o *.zip
+      - run: sed -i 's/"DOM"]/"DOM","DOM.Iterable"]/' tsconfig.json
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: actions/setup-java@v4
